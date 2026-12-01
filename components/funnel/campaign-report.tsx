@@ -110,7 +110,7 @@ export function CampaignReport({ campaigns, selectedCampaign }: { campaigns: Vir
       <div className="fx-panel flex flex-col rounded-xl border border-border bg-card p-5">
         <h3 className="text-base font-semibold text-foreground">Campanhas lado a lado</h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Investimento total em anúncios: <strong className="font-semibold text-foreground">{currency(totalInvestment)}</strong>. Variações de mesmo nome foram somadas.
+          Investimento total em anúncios: <strong className="font-semibold text-foreground">{currency(totalInvestment)}</strong>. Anúncios do mesmo grupo foram somados.
         </p>
 
         {cards.length === 0 ? (

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { campaignGroupKey, campaignGroupLabel, joinCampaignKeys, splitCampaignKeys } from '@/lib/campaign-groups'
+import { adGroup, joinCampaignKeys, splitCampaignKeys } from '@/lib/campaign-groups'
 import type { VirtusLossBreakdown, VirtusLossCampaignRow } from '@/lib/virtus-funnels'
 import { MAX_PAGES, asArray, asId, asNumber, asRecord, brazilDay, listPages, resolveRange, virtus } from '@/lib/virtus-server'
 
@@ -8,7 +8,7 @@ const NO_REASON = 'Motivo não informado'
 const NO_CAMPAIGN = 'Sem campanha identificada'
 
 type LostDeal = { id: string; createdDay: string; reason: string }
-type CampaignLosses = { key: string; name: string; unqualified: number; deals: LostDeal[] }
+type CampaignLosses = { key: string; name: string; groupKey: string; unqualified: number; deals: LostDeal[] }
 type CampaignBucket = { keys: string[]; name: string; unqualified: number; deals: Map<string, LostDeal> }
 
 function toLostDeal(raw: unknown): LostDeal | null {
@@ -58,48 +58,43 @@ export async function GET(request: Request) {
   const scoped = selected.length > 0
 
   try {
-    const [rawGroups, everyLostDeal] = await Promise.all([
-      listPages('/ads/groups', { by: 'campaign', start_date: range.start, end_date: range.end }, CACHE_SECONDS),
+    const [rawAds, everyLostDeal] = await Promise.all([
+      listPages('/ads', { start_date: range.start, end_date: range.end }, CACHE_SECONDS),
       scoped ? Promise.resolve<LostDeal[]>([]) : fetchLostDeals({}, range.start).then((deals) => deals.filter(inRange)),
     ])
 
-    const groups = scoped
-      ? rawGroups.filter((rawGroup) => {
-          const key = asId(asRecord(rawGroup).key)
-          return key !== null && selected.includes(key)
+    const ads = scoped
+      ? rawAds.filter((rawAd) => {
+          const id = asId(asRecord(rawAd).id)
+          return id !== null && selected.includes(id)
         })
-      : rawGroups
+      : rawAds
     const attributedDeals = new Map<string, LostDeal>()
 
     const perCampaign = await Promise.all(
-      groups.map(async (rawGroup): Promise<CampaignLosses | null> => {
-        const group = asRecord(rawGroup)
-        const funnel = asRecord(group.funnel)
-        const key = asId(group.key)
+      ads.map(async (rawAd): Promise<CampaignLosses | null> => {
+        const ad = asRecord(rawAd)
+        const funnel = asRecord(ad.funnel)
+        const key = asId(ad.id)
         const lostCount = asNumber(funnel.lost) ?? 0
         const unqualified = asNumber(funnel.unqualified) ?? 0
-        const name = String(group.label ?? 'Sem nome')
+        const campaignName = ad.campaign ? String(asRecord(ad.campaign).name ?? '') || null : null
+        const group = adGroup(String(ad.name ?? 'Sem nome'), campaignName)
         if (!key || (lostCount === 0 && unqualified === 0)) return null
 
-        let deals: LostDeal[] = []
-        if (lostCount > 0) {
-          const ads = await listPages('/ads', { campaign: key, start_date: range.start, end_date: range.end }, CACHE_SECONDS)
-          const adIds = ads.map((ad) => asId(asRecord(ad).id)).filter((id): id is string => id !== null)
-          const perAd = await Promise.all(adIds.map((adId) => fetchLostDeals({ ad_id: adId }, range.start)))
-          deals = perAd.flat().filter(inRange)
-        }
+        const deals = lostCount > 0 ? (await fetchLostDeals({ ad_id: key }, range.start)).filter(inRange) : []
 
-        return { key, name, unqualified, deals }
+        return { key, name: group.label, groupKey: group.key, unqualified, deals }
       }),
     )
 
     const buckets = new Map<string, CampaignBucket>()
     for (const item of perCampaign) {
       if (!item) continue
-      const groupKey = campaignGroupKey(item.name)
+      const groupKey = item.groupKey
       const bucket: CampaignBucket = buckets.get(groupKey) ?? {
         keys: [],
-        name: campaignGroupLabel(item.name),
+        name: item.name,
         unqualified: 0,
         deals: new Map<string, LostDeal>(),
       }

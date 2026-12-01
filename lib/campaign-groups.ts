@@ -4,13 +4,20 @@ const NAME_SEPARATOR = /\.(?:\s|$)|\|/
 const KEY_SEPARATOR = ','
 const MAX_KEYS = 25
 
+export type AdGroup = { key: string; label: string }
+export type AdEntry = { ad: VirtusCampaign; campaignName: string | null }
+
+function fold(value: string) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+}
+
 export function campaignBaseName(name: string) {
   const clean = (value: string) => value.replace(/\s+/g, ' ').trim()
   return clean(name.split(NAME_SEPARATOR)[0] ?? '') || clean(name)
 }
 
 export function campaignGroupKey(name: string) {
-  return campaignBaseName(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  return fold(campaignBaseName(name))
 }
 
 export function campaignGroupLabel(name: string) {
@@ -29,7 +36,22 @@ export function splitCampaignKeys(value: string) {
   return [...new Set(value.split(KEY_SEPARATOR).map((key) => key.trim()).filter(Boolean))].slice(0, MAX_KEYS)
 }
 
-function mergeCampaigns(members: VirtusCampaign[]): VirtusCampaign {
+// Regras de agrupamento: Nova Torres e Morada da Lagoa ficam separados; o criativo
+// "V1 | CBN" entra junto com as campanhas de loteamento; campanhas de imóveis ficam juntas.
+export function adGroup(adName: string, campaignName: string | null): AdGroup {
+  const ad = fold(adName)
+  const campaign = fold(campaignName ?? '')
+
+  if (/nova\s+(torres|terra)/.test(ad)) return { key: 'nova-torres', label: 'Nova Torres' }
+  if (ad.includes('morada da lagoa')) return { key: 'morada-da-lagoa', label: 'Morada da Lagoa' }
+  if (/\bv1\s*\|\s*cbn\b/.test(ad) || campaign.includes('loteamento')) return { key: 'loteamento', label: 'Loteamento' }
+  if (campaign.includes('imoveis')) return { key: 'imoveis', label: 'Imóveis' }
+
+  const base = campaignName && campaignName.trim() ? campaignName : adName
+  return { key: campaignGroupKey(base), label: campaignGroupLabel(base) }
+}
+
+function mergeAds(label: string, members: VirtusCampaign[]): VirtusCampaign {
   const total = (pick: (campaign: VirtusCampaign) => number) => members.reduce((sum, campaign) => sum + pick(campaign), 0)
   const spends = members.map((campaign) => campaign.investimento).filter((value): value is number => value !== null)
   const investimento = spends.length > 0 ? spends.reduce((sum, value) => sum + value, 0) : null
@@ -38,7 +60,7 @@ function mergeCampaigns(members: VirtusCampaign[]): VirtusCampaign {
 
   return {
     chave: joinCampaignKeys(members.map((campaign) => campaign.chave).filter((key): key is string => key !== null)),
-    nome: campaignGroupLabel(members[0].nome),
+    nome: label,
     atendimentos,
     ganhos: total((campaign) => campaign.ganhos),
     perdidos: total((campaign) => campaign.perdidos),
@@ -52,18 +74,16 @@ function mergeCampaigns(members: VirtusCampaign[]): VirtusCampaign {
   }
 }
 
-export function groupCampaigns(campaigns: VirtusCampaign[]): VirtusCampaign[] {
-  const unattributed = campaigns.filter((campaign) => campaign.chave === null)
-  const groups = new Map<string, VirtusCampaign[]>()
+export function groupAds(entries: AdEntry[], unattributed: VirtusCampaign[] = []): VirtusCampaign[] {
+  const groups = new Map<string, { label: string; members: VirtusCampaign[] }>()
 
-  for (const campaign of campaigns) {
-    if (campaign.chave === null) continue
-    const key = campaignGroupKey(campaign.nome)
-    const members = groups.get(key)
-    if (members) members.push(campaign)
-    else groups.set(key, [campaign])
+  for (const { ad, campaignName } of entries) {
+    const group = adGroup(ad.nome, campaignName)
+    const bucket = groups.get(group.key)
+    if (bucket) bucket.members.push(ad)
+    else groups.set(group.key, { label: group.label, members: [ad] })
   }
 
-  const merged = [...groups.values()].map(mergeCampaigns)
+  const merged = [...groups.values()].map((group) => mergeAds(group.label, group.members))
   return [...merged, ...unattributed].sort((a, b) => b.atendimentos - a.atendimentos)
 }

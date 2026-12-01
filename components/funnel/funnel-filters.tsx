@@ -36,7 +36,7 @@ export function FunnelFilters({ filters, campaigns, onChange, onReset }: Props) 
           {filters.campanha && !selectedKnown && <option value={filters.campanha}>Campanha selecionada</option>}
           {selectable.map((campaign) => (
             <option key={campaign.chave} value={campaign.chave ?? ''}>
-              {campaign.nome} ({campaign.atendimentos}){campaign.variacoes && campaign.variacoes > 1 ? ` · ${campaign.variacoes} campanhas` : ''}
+              {campaign.nome} ({campaign.atendimentos}){campaign.variacoes && campaign.variacoes > 1 ? ` · ${campaign.variacoes} anúncios` : ''}
             </option>
           ))}
         </select>
