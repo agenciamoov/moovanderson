@@ -25,7 +25,7 @@ const parseMoney = (value: string) => Number(value.replaceAll('.', '').replace('
 const formatMoney = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 2 }).format(value);
 const formatSize = (bytes: number) => bytes < 1_000_000 ? `${Math.max(1, Math.round(bytes / 1_000))} KB` : `${(bytes / 1_000_000).toFixed(1).replace('.', ',')} MB`;
 
-export function CampaignsWorkspace({ profile }: { profile: 'guilherme' }) {
+export function CampaignsWorkspace({ profile }: { profile: 'anderson' }) {
   const tenant = useTenant();
   const [monthlyCampaigns, setMonthlyCampaigns] = useState<Record<number, Campaign[]>>(() => defaultCampaigns());
   const [monthIndex, setMonthIndex] = useState(() => new Date().getMonth());

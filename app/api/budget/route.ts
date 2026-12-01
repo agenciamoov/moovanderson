@@ -3,7 +3,7 @@ import { sql } from 'drizzle-orm'
 import { getRequestDb } from '@/lib/tenant-server'
 
 const unauthorized = () => NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
-const validProfile = (profile: unknown): profile is 'guilherme' => profile === 'guilherme'
+const validProfile = (profile: unknown): profile is 'anderson' => profile === 'anderson'
 
 type Db = NonNullable<Awaited<ReturnType<typeof getRequestDb>>>
 
@@ -14,7 +14,7 @@ async function ensureTable(db: Db) {
 export async function GET(request: Request) {
   const db = await getRequestDb()
   if (!db) return unauthorized()
-  const profile = new URL(request.url).searchParams.get('profile') ?? 'guilherme'
+  const profile = new URL(request.url).searchParams.get('profile') ?? 'anderson'
   if (!validProfile(profile)) return NextResponse.json({ error: 'Perfil não encontrado' }, { status: 404 })
 
   await ensureTable(db)

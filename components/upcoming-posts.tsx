@@ -16,7 +16,7 @@ const iconByType: Record<string, React.ReactNode> = {
   Arte: <BookOpen size={16} />,
 };
 
-export function UpcomingPosts({ profile = 'guilherme' }: { profile?: 'guilherme' }) {
+export function UpcomingPosts({ profile = 'anderson' }: { profile?: 'anderson' }) {
   const [deleted, setDeleted] = useState<Set<string>>(new Set());
   const [mounted, setMounted] = useState(false);
 

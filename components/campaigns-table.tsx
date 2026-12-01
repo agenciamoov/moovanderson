@@ -2,6 +2,6 @@
 
 import { CampaignsWorkspace } from '@/components/campaigns-workspace';
 
-export function CampaignsTable({ profile = 'guilherme' }: { profile?: 'guilherme' }) {
+export function CampaignsTable({ profile = 'anderson' }: { profile?: 'anderson' }) {
   return <CampaignsWorkspace profile={profile} />;
 }

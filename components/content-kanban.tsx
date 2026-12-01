@@ -94,7 +94,7 @@ function filterDeletedCards(cards: Record<ColumnId, Card[]>, profile: DashboardP
   ])) as Record<ColumnId, Card[]>;
 }
 
-export function ContentKanban({ profile = 'guilherme', initialView = 'kanban' }: { profile?: 'guilherme'; initialView?: 'kanban' | 'lista' | 'calendario' }) {
+export function ContentKanban({ profile = 'anderson', initialView = 'kanban' }: { profile?: 'anderson'; initialView?: 'kanban' | 'lista' | 'calendario' }) {
   const [cards, setCards] = useState<Record<ColumnId, Card[]>>({
     parado: [],
     criacao: [],

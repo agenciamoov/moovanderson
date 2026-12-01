@@ -68,7 +68,7 @@ export function FunnelAnalysisPage() {
               <Filter className="h-4 w-4 shrink-0 text-primary" aria-hidden />
               <span className="min-w-0 text-pretty">
                 Toda a análise abaixo mostra apenas <strong className="font-semibold">{scopeLabel}</strong>
-                {scopedCampaign?.variacoes && scopedCampaign.variacoes > 1 ? ` (${scopedCampaign.variacoes} campanhas somadas)` : ''}.
+                {scopedCampaign?.variacoes && scopedCampaign.variacoes > 1 ? ` (${scopedCampaign.variacoes} anúncios somados)` : ''}.
               </span>
             </p>
             <Button type="button" variant="outline" size="sm" onClick={() => setFilters((current) => ({ ...current, campanha: '' }))}>

@@ -23,7 +23,7 @@ export type ActionTask = {
 }
 
 const STORAGE_KEY = 'funnel-action-tasks'
-const ACTIVE_TENANT = 'guilherme'
+const ACTIVE_TENANT = 'anderson'
 
 export function setActiveTenant() {
   cachedRaw = undefined
@@ -43,7 +43,7 @@ function normalizeTask(task: ActionTask): ActionTask {
     title: task.title ?? '',
     reason: task.reason ?? '',
     due: task.due ? String(task.due).slice(0, 10) : '',
-    owner: task.owner ?? 'Guilherme',
+    owner: task.owner ?? 'Anderson',
     status: task.status === 'doing' || task.status === 'done' || task.status === 'closed' ? task.status : 'todo',
     priority: task.priority === 'critico' || task.priority === 'ok' ? task.priority : 'atencao',
     checklist: task.checklist ?? [],

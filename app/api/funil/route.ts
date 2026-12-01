@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { groupCampaigns, splitCampaignKeys } from '@/lib/campaign-groups'
+import { groupAds, splitCampaignKeys, type AdEntry } from '@/lib/campaign-groups'
 import type {
   VirtusCampaign,
   VirtusDestination,
@@ -36,14 +36,14 @@ function readPipelines(response: Record<string, unknown>): Pipeline[] {
   })
 }
 
-function toCampaign(raw: unknown): VirtusCampaign {
-  const group = asRecord(raw)
-  const funnel = asRecord(group.funnel)
-  const investment = group.investment ? asRecord(group.investment) : null
+function toCampaign(raw: unknown, key: string | null, name: string): VirtusCampaign {
+  const item = asRecord(raw)
+  const funnel = asRecord(item.funnel)
+  const investment = item.investment ? asRecord(item.investment) : null
   const count = (value: unknown) => asNumber(value) ?? 0
   return {
-    chave: asId(group.key),
-    nome: String(group.label ?? 'Sem nome'),
+    chave: key,
+    nome: name,
     atendimentos: count(funnel.cycles),
     ganhos: count(funnel.won),
     perdidos: count(funnel.lost),
@@ -57,19 +57,46 @@ function toCampaign(raw: unknown): VirtusCampaign {
 }
 
 async function loadCampaigns(range: { start: string; end: string }): Promise<VirtusCampaign[]> {
-  const groups = await listPages('/ads/groups', { by: 'campaign', start_date: range.start, end_date: range.end })
-  return groups.map(toCampaign)
+  const [rawAds, rawGroups] = await Promise.all([
+    listPages('/ads', { start_date: range.start, end_date: range.end }),
+    listPages('/ads/groups', { by: 'campaign', start_date: range.start, end_date: range.end }),
+  ])
+
+  const entries: AdEntry[] = []
+  const noCampaignAds: VirtusCampaign[] = []
+  for (const raw of rawAds) {
+    const item = asRecord(raw)
+    const id = asId(item.id)
+    if (!id) continue
+    const ad = toCampaign(raw, id, String(item.name ?? 'Sem nome'))
+    if (ad.atendimentos === 0 && !ad.investimento) continue
+    const campaignName = item.campaign ? String(asRecord(item.campaign).name ?? '') || null : null
+    if (!campaignName) noCampaignAds.push(ad)
+    entries.push({ ad, campaignName })
+  }
+
+  // Leads sem campanha que não pertencem a nenhum anúncio listado continuam em "Sem campanha".
+  const attributed = (pick: (campaign: VirtusCampaign) => number) => noCampaignAds.reduce((sum, ad) => sum + pick(ad), 0)
+  const unattributed = rawGroups
+    .map((raw) => toCampaign(raw, asId(asRecord(raw).key), String(asRecord(raw).label ?? 'Sem campanha')))
+    .filter((campaign) => campaign.chave === null)
+    .map((campaign) => ({
+      ...campaign,
+      atendimentos: campaign.atendimentos - attributed((ad) => ad.atendimentos),
+      ganhos: campaign.ganhos - attributed((ad) => ad.ganhos),
+      perdidos: campaign.perdidos - attributed((ad) => ad.perdidos),
+      desqualificados: campaign.desqualificados - attributed((ad) => ad.desqualificados),
+      emAberto: campaign.emAberto - attributed((ad) => ad.emAberto),
+      valorVendido: campaign.valorVendido - attributed((ad) => ad.valorVendido),
+    }))
+    .filter((campaign) => campaign.atendimentos > 0)
+
+  return groupAds(entries, unattributed)
 }
 
-async function loadDealsByCampaigns(campaigns: string[], range: { start: string; end: string }, from: string): Promise<Deal[]> {
-  const perCampaign = await Promise.all(
-    campaigns.map(async (campaign) => {
-      const ads = await listPages('/ads', { campaign, start_date: range.start, end_date: range.end })
-      const adIds = ads.map((ad) => asId(asRecord(ad).id)).filter((id): id is string => id !== null)
-      return (await Promise.all(adIds.map((adId) => fetchDeals({ ad_id: adId }, from)))).flat()
-    }),
-  )
-  return [...new Map(perCampaign.flat().map((deal) => [deal.id, deal])).values()]
+async function loadDealsByAds(adIds: string[], from: string): Promise<Deal[]> {
+  const perAd = await Promise.all(adIds.map((adId) => fetchDeals({ ad_id: adId }, from)))
+  return [...new Map(perAd.flat().map((deal) => [deal.id, deal])).values()]
 }
 
 function buildResponse(
@@ -142,7 +169,7 @@ function buildResponse(
     funis,
     destino: destination,
     motivosPerda,
-    campanhas: groupCampaigns(campaigns),
+    campanhas: campaigns,
     avisos: warnings,
     filtros: filters,
     atualizadoEm: new Date().toISOString(),
@@ -160,7 +187,7 @@ export async function GET(request: Request) {
     const pipelines = readPipelines(await virtus('/pipelines'))
 
     const [allDeals, campaigns] = await Promise.all([
-      campanha ? loadDealsByCampaigns(splitCampaignKeys(campanha), range, de) : loadAllDeals(de),
+      campanha ? loadDealsByAds(splitCampaignKeys(campanha), de) : loadAllDeals(de),
       loadCampaigns(range).catch((error: unknown) => {
         warnings.push(`Não foi possível carregar as campanhas: ${error instanceof Error ? error.message : 'erro desconhecido'}`)
         return [] as VirtusCampaign[]

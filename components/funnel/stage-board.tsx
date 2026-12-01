@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { formatDays, formatNumber, formatPercent } from '@/lib/format'
 import type { VirtusFunnel, VirtusFunnelsResponse } from '@/lib/virtus-funnels'
 
@@ -121,6 +122,8 @@ function FunnelCard({ funnel, index }: { funnel: VirtusFunnel; index: number }) 
 }
 
 export function StageBoard({ data }: { data: VirtusFunnelsResponse }) {
+  const [selectedId, setSelectedId] = useState('')
+
   if (data.funis.length === 0) {
     return (
       <p className="rounded-xl border border-border bg-card p-5 text-sm leading-relaxed text-muted-foreground">
@@ -129,11 +132,38 @@ export function StageBoard({ data }: { data: VirtusFunnelsResponse }) {
     )
   }
 
+  const isSales = (name: string) => name.trim().toLowerCase() === 'vendas'
+  const orderedFunnels = [...data.funis].sort((a, b) => Number(isSales(b.nome)) - Number(isSales(a.nome)))
+  const funnel = orderedFunnels.find((item) => String(item.id) === selectedId) ?? orderedFunnels[0]
+
   return (
-    <div className={`grid gap-4 ${data.funis.length > 1 ? 'xl:grid-cols-2' : ''}`}>
-      {data.funis.map((funnel, index) => (
-        <FunnelCard key={funnel.id} funnel={funnel} index={index} />
-      ))}
+    <div className="flex flex-col gap-4">
+      {orderedFunnels.length > 1 && (
+        <div role="group" aria-label="Selecionar funil" className="flex flex-wrap gap-2">
+          {orderedFunnels.map((item) => {
+            const active = item.id === funnel.id
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setSelectedId(String(item.id))}
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  active
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'border-border bg-card text-foreground hover:bg-muted'
+                }`}
+              >
+                {item.nome}
+                <span className={`rounded-full px-2 py-0.5 text-xs tabular-nums ${active ? 'bg-primary-foreground/20' : 'bg-muted'}`}>
+                  {formatNumber(item.total)}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+      <FunnelCard key={funnel.id} funnel={funnel} index={0} />
     </div>
   )
 }

@@ -49,7 +49,7 @@ const statusStyles: Record<Status, { label: string; dot: string; card: string }>
   agendados: { label: 'Agendado', dot: 'bg-petrol', card: 'border-petrol-line bg-petrol-soft text-petrol' },
 };
 
-export function ContentCalendar({ profile = 'guilherme', filterOwner = 'todos', filterType = 'todos', onContentClick, onCommemorativeClick }: { profile?: 'guilherme'; filterOwner?: string; filterType?: string; onContentClick?: (item: CalendarItem) => void; onCommemorativeClick?: (item: CalendarItem) => void }) {
+export function ContentCalendar({ profile = 'anderson', filterOwner = 'todos', filterType = 'todos', onContentClick, onCommemorativeClick }: { profile?: 'anderson'; filterOwner?: string; filterType?: string; onContentClick?: (item: CalendarItem) => void; onCommemorativeClick?: (item: CalendarItem) => void }) {
   const tenant = useTenant()
   const [viewDate, setViewDate] = useState(() => ({
     month: new Date().getMonth(),

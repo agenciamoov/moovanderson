@@ -3,7 +3,6 @@ import { parseOwners } from '@/lib/owners';
 
 const PHOTOS: Record<string, string> = {
   Edna: '/team/edna.png',
-  Guilherme: '/team/guilherme.png',
 };
 
 function SingleAvatar({ name, size }: { name: string; size: number }) {

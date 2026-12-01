@@ -152,7 +152,7 @@ function CampaignLossTable({
                         >
                           {campaign.nome}
                           {campaign.variacoes && campaign.variacoes > 1 && (
-                            <span className="ml-2 text-xs font-normal text-muted-foreground">{campaign.variacoes} campanhas</span>
+                            <span className="ml-2 text-xs font-normal text-muted-foreground">{campaign.variacoes} anúncios</span>
                           )}
                         </button>
                       ) : (

@@ -11,7 +11,7 @@ export type DeadlineItem = { title: string; type: string; deadline: string };
 
 // Prazos reais (fora da coluna "Agendados") de cada perfil, no formato YYYY-MM-DD.
 export const deadlineItemsByProfile: Record<DashboardProfile, DeadlineItem[]> = {
-  guilherme: [],
+  anderson: [],
 };
 
 function getDaysLeft(deadline: string) {
