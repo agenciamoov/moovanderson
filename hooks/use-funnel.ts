@@ -53,7 +53,7 @@ export function useCampaignInvestment() {
 
   useEffect(() => {
     const refresh = () => {
-      const campaigns = Object.values(getCampaigns('guilherme')).flat()
+      const campaigns = Object.values(getCampaigns('anderson')).flat()
       setInvestment(campaigns.reduce((total, campaign) => total + parseMoney(campaign.value), 0))
     }
     refresh()

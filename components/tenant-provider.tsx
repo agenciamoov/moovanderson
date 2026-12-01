@@ -5,7 +5,7 @@ import { TENANTS, type TenantConfig, type TenantId } from '@/lib/tenants'
 import { setActiveTenant } from '@/lib/action-tasks'
 import { setContentTenant } from '@/lib/content-sync'
 
-const TenantContext = createContext<TenantConfig>(TENANTS.guilherme)
+const TenantContext = createContext<TenantConfig>(TENANTS.anderson)
 
 export function TenantProvider({ tenant, children }: { tenant: TenantId; children: ReactNode }) {
   setActiveTenant()

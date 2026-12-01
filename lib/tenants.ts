@@ -1,4 +1,4 @@
-export const TENANT_IDS = ['guilherme'] as const
+export const TENANT_IDS = ['anderson'] as const
 export type TenantId = (typeof TENANT_IDS)[number]
 
 export type TenantConfig = {
@@ -11,12 +11,11 @@ export type TenantConfig = {
 }
 
 export const TENANTS: Record<TenantId, TenantConfig> = {
-  guilherme: {
-    id: 'guilherme',
-    name: 'Guilherme Peres',
-    firstName: 'Guilherme',
-    role: 'Corretor de Imóveis',
-    initials: 'GP',
-    photo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Captura%20de%20tela%202026-09-21%20202400-hi4wnlQLTi6bDB1ZeDkaYbLQh1txtG.png',
+  anderson: {
+    id: 'anderson',
+    name: 'Anderson',
+    firstName: 'Anderson',
+    role: 'Cliente Moov',
+    initials: 'A',
   },
 }

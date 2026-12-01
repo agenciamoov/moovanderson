@@ -3,12 +3,12 @@ import { sql } from 'drizzle-orm'
 import { getRequestDb } from '@/lib/tenant-server'
 
 const unauthorized = () => NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
-const validProfile = (profile: unknown): profile is 'guilherme' => profile === 'guilherme'
+const validProfile = (profile: unknown): profile is 'anderson' => profile === 'anderson'
 
 export async function GET(request: Request) {
   const db = await getRequestDb()
   if (!db) return unauthorized()
-  const profile = new URL(request.url).searchParams.get('profile') ?? 'guilherme'
+  const profile = new URL(request.url).searchParams.get('profile') ?? 'anderson'
   if (!validProfile(profile)) return NextResponse.json({ error: 'Perfil não encontrado' }, { status: 404 })
 
   const result = await db.execute(sql`SELECT id, name, region, age, gender, interests, professions, class_label AS "classLabel", created_at AS "createdAt", updated_at AS "updatedAt" FROM public.dashboard_audiences WHERE profile = ${profile} ORDER BY updated_at DESC`)

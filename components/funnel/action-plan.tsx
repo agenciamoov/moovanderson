@@ -19,7 +19,7 @@ const COLUMNS: { status: BoardColumn; label: string; header: string }[] = [
   { status: 'done', label: 'Finalizado', header: 'bg-petrol' },
 ]
 
-const OWNER_PHOTOS: Record<string, string> = { Guilherme: '/team/guilherme.png', Edna: '/team/edna.png' }
+const OWNER_PHOTOS: Record<string, string> = { Edna: '/team/edna.png' }
 const PRIORITY_RANK = { critico: 0, atencao: 1, ok: 2 } as const
 
 const isFinished = (task: ActionTask) => task.status === 'done' || task.status === 'closed'
@@ -193,7 +193,7 @@ export function ActionPlanPage() {
         checklistDone: (task.checklist ?? []).map((_, index) => Boolean(task.checklistDone?.[index])),
       }
     }
-    return { owner: [ownerFilter === 'all' ? 'Guilherme' : ownerFilter], title: '', description: '', checklist: [], checklistDone: [] }
+    return { owner: [ownerFilter === 'all' ? 'Anderson' : ownerFilter], title: '', description: '', checklist: [], checklistDone: [] }
   }, [dialog, ownerFilter])
 
   const saveDialog = (form: SimpleTaskForm) => {

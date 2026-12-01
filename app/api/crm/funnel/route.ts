@@ -5,8 +5,8 @@ import type { FunnelAnalysis, GroupStat, StageStat } from '@/lib/funnel-types'
 
 export const dynamic = 'force-dynamic'
 
-const PROFILE = 'guilherme'
-const ACCOUNT_URL = 'https://moov.crmvirtus.com/home/guilherme-peres-corretor-de-imoveis/pipelines'
+const PROFILE = 'anderson'
+const ACCOUNT_URL = 'https://moov.crmvirtus.com/home'
 const DAY_MS = 86_400_000
 
 type LeadRow = {

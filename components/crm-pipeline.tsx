@@ -5,7 +5,7 @@ import { StageBoard } from '@/components/funnel/stage-board'
 import { Button } from '@/components/ui/button'
 import { useVirtusFunnels } from '@/hooks/use-virtus-funnels'
 
-const VIRTUS_PIPELINES_URL = 'https://moov.crmvirtus.com/home/guilherme-peres-corretor-de-imoveis/pipelines'
+const VIRTUS_PIPELINES_URL = 'https://moov.crmvirtus.com/home'
 
 export function CrmPipeline() {
   const { data, error, isLoading, isValidating, refresh } = useVirtusFunnels()

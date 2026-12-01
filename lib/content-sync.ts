@@ -1,6 +1,6 @@
 'use client'
 
-export type DashboardProfile = 'guilherme'
+export type DashboardProfile = 'anderson'
 
 export type SavedContent = { id: string; title: string; type: string; date?: string; month?: number; day?: number; owner: string; platform?: string; content?: string; caption?: string; canvaLink?: string; idea?: string; observation?: string; status?: string }
 export type WeeklyCampaignMetric = { id: string; startDate: string; endDate: string; investment: string; messages: string; frequency: string }

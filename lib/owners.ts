@@ -1,9 +1,9 @@
-export const OWNER_OPTIONS = ['Edna', 'Guilherme', 'Cathiele'] as const
+export const OWNER_OPTIONS = ['Edna', 'Anderson', 'Cathiele'] as const
 
 const OWNER_ALIASES: Record<string, string> = {
   edna: 'Edna',
-  guilherme: 'Guilherme',
-  gp: 'Guilherme',
+  anderson: 'Anderson',
+  gp: 'Anderson',
   cathiele: 'Cathiele',
   cr: 'Cathiele',
 }

@@ -174,7 +174,7 @@ export function FunnelAttention({ data }: { data: FunnelAnalysis }) {
                           sourceKey: `lead:${lead.id}`,
                           title: `Retomar contato com ${lead.name}`,
                           reason: `${lead.stageName}: ${lead.reasons.join(', ')}`,
-                          owner: 'Guilherme',
+                          owner: 'Anderson',
                           priority: lead.severity === 'alta' ? 'critico' : 'atencao',
                           dueInDays: lead.severity === 'alta' ? 1 : 2,
                         }}

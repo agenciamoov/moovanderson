@@ -3,7 +3,7 @@ import { TenantProvider } from '@/components/tenant-provider'
 
 export default function Page() {
   return (
-    <TenantProvider tenant="guilherme">
+    <TenantProvider tenant="anderson">
       <Dashboard />
     </TenantProvider>
   )

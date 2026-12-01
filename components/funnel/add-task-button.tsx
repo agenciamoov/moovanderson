@@ -9,7 +9,7 @@ import { TaskDialog, type TaskForm } from '@/components/funnel/task-dialog'
 
 type TaskDraft = Pick<ActionTask, 'sourceKey' | 'title' | 'reason' | 'owner' | 'priority'> & { dueInDays: number }
 
-export const OWNER_BY_AREA: Record<Issue['area'], string> = { Comercial: 'Guilherme', Marketing: 'Marketing', Funil: 'Guilherme' }
+export const OWNER_BY_AREA: Record<Issue['area'], string> = { Comercial: 'Anderson', Marketing: 'Marketing', Funil: 'Anderson' }
 export const DUE_BY_SEVERITY: Record<Severity, number> = { critico: 1, atencao: 3, ok: 7 }
 
 export function issueToDraft(issue: Issue): TaskDraft {
