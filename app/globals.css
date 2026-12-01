@@ -1,0 +1,490 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-poppins), sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-ink: var(--ink);
+  --color-mid: var(--mid);
+  --color-offwhite: var(--offwhite);
+  --color-petrol: var(--petrol);
+  --color-petrol-soft: var(--petrol-soft);
+  --color-petrol-line: var(--petrol-line);
+  --color-orange: var(--orange);
+  --color-orange-soft: var(--orange-soft);
+  --color-orange-line: var(--orange-line);
+  --color-orange-ink: var(--orange-ink);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-line: var(--success-line);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Paleta Moov: off white, preto, laranja e azul petróleo */
+:root {
+  color-scheme: light;
+  --offwhite: #f6f3ee;
+  --ink: #141414;
+  --mid: #8a857c;
+  --petrol: #0e4b5a;
+  --petrol-soft: #e1ebed;
+  --petrol-line: #b3ccd2;
+  --orange: #f26b1d;
+  --orange-soft: #fce7d6;
+  --orange-line: #f6c3a0;
+  --orange-ink: #b4470a;
+  --success: #287a45;
+  --success-soft: #e8f4ec;
+  --success-line: #b8d8c2;
+
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--petrol);
+  --primary-foreground: var(--offwhite);
+  --secondary: #ece7df;
+  --secondary-foreground: var(--ink);
+  --muted: #ece7df;
+  --muted-foreground: #5f5a52;
+  --accent: var(--orange-soft);
+  --accent-foreground: var(--ink);
+  --destructive: #b3261e;
+  --border: #ddd6ca;
+  --input: #ddd6ca;
+  --ring: var(--orange);
+  --chart-1: var(--petrol);
+  --chart-2: var(--orange);
+  --chart-3: var(--ink);
+  --chart-4: var(--petrol-line);
+  --chart-5: var(--mid);
+  --radius: 0.875rem;
+  --sidebar: var(--ink);
+  --sidebar-foreground: var(--offwhite);
+  --sidebar-primary: var(--orange);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: rgb(246 243 238 / 8%);
+  --sidebar-accent-foreground: var(--offwhite);
+  --sidebar-border: rgb(246 243 238 / 10%);
+  --sidebar-ring: var(--orange);
+
+  --status-good: #0e6b5f;
+  --status-warn: var(--orange-ink);
+  --status-bad: #b3261e;
+  --track: #e6e0d5;
+}
+
+.app-shell {
+  --profile-accent: var(--petrol);
+  --profile-accent-soft: var(--petrol-soft);
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 400;
+  background: var(--background);
+  animation: app-enter 420ms ease-out both;
+}
+
+.app-shell main .rounded-lg:not(.dashboard-alert):not(.dashboard-neutral-alert):not([data-slot="button"]),
+.app-shell main .rounded-xl {
+  background-image: none;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgb(20 20 20 / 4%);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.app-shell main .rounded-xl.kanban-column {
+  background-image: none;
+}
+
+.app-shell main .dashboard-alert {
+  background-image: none;
+  background-color: var(--orange-soft);
+  border-color: var(--orange-line);
+  box-shadow: none;
+}
+
+.app-shell main .dashboard-neutral-alert {
+  background-image: none;
+  background-color: var(--secondary);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.app-shell main .rounded-lg:not([data-slot="button"]):hover,
+.app-shell main .rounded-xl:hover {
+  border-color: color-mix(in oklab, var(--ink) 28%, var(--border));
+  box-shadow: 0 8px 22px rgb(20 20 20 / 7%);
+}
+
+.app-shell main .rounded-xl[data-campaign-status="active"],
+.app-shell main .rounded-xl[data-campaign-status="active"]:hover {
+  border-color: color-mix(in oklab, var(--success) 70%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--success) 25%, transparent),
+    0 0 20px 2px color-mix(in oklab, var(--success) 30%, transparent);
+}
+
+.app-shell main .rounded-xl[data-campaign-status="paused"],
+.app-shell main .rounded-xl[data-campaign-status="paused"]:hover {
+  border-color: color-mix(in oklab, var(--destructive) 70%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--destructive) 25%, transparent),
+    0 0 20px 2px color-mix(in oklab, var(--destructive) 28%, transparent);
+}
+
+/* Barra lateral preta */
+.app-shell aside {
+  background: var(--sidebar);
+  color: var(--sidebar-foreground);
+  border-right: 0;
+  box-shadow: none;
+}
+
+.app-shell aside button {
+  color: rgb(246 243 238 / 72%);
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.app-shell aside button:hover {
+  color: var(--offwhite);
+  background: var(--sidebar-accent);
+}
+
+.app-shell aside button.bg-primary,
+.app-shell aside button[data-state='active'] {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--orange);
+}
+
+.app-shell aside button.bg-primary:hover {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.app-shell main button.bg-primary {
+  color: var(--primary-foreground);
+}
+
+.app-shell main button[class*="bg-ink"] {
+  background: var(--ink) !important;
+  color: var(--offwhite) !important;
+  opacity: 1 !important;
+}
+
+.app-shell main button[class*="border-dashed"] {
+  background: var(--secondary) !important;
+  color: var(--ink) !important;
+  opacity: 1 !important;
+}
+
+.app-shell h1,
+.app-shell h2,
+.app-shell h3,
+.app-shell h4,
+.app-shell strong,
+.app-shell button,
+.app-shell select {
+  font-weight: 500;
+}
+
+.app-shell .bg-muted\/40,
+.app-shell .bg-muted\/20 {
+  background-color: var(--secondary);
+  background-image: none;
+}
+
+@keyframes app-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Movimento: transição entre telas, entrada escalonada e microinterações.
+   Usa as propriedades individuais translate/scale para não colidir com
+   transform inline (drag and drop) nem com `transform: none !important` do funil. */
+@keyframes mv-page-in {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes mv-item-in {
+  from { opacity: 0; translate: 0 16px; scale: 0.985; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes mv-nav-in {
+  from { opacity: 0; translate: -14px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes mv-wiggle {
+  0%, 100% { rotate: 0deg; }
+  20% { rotate: -14deg; }
+  40% { rotate: 12deg; }
+  60% { rotate: -8deg; }
+  80% { rotate: 5deg; }
+}
+@keyframes mv-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(244 106 31 / 0%); }
+  50% { box-shadow: 0 0 0 6px rgb(244 106 31 / 14%); }
+}
+
+.mv-page {
+  animation: mv-page-in 480ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.mv-page .grid > *,
+.mv-stagger > * {
+  animation: mv-item-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: 90ms;
+}
+.mv-page .grid > *:nth-child(2), .mv-stagger > *:nth-child(2) { animation-delay: 150ms; }
+.mv-page .grid > *:nth-child(3), .mv-stagger > *:nth-child(3) { animation-delay: 210ms; }
+.mv-page .grid > *:nth-child(4), .mv-stagger > *:nth-child(4) { animation-delay: 270ms; }
+.mv-page .grid > *:nth-child(5), .mv-stagger > *:nth-child(5) { animation-delay: 330ms; }
+.mv-page .grid > *:nth-child(6), .mv-stagger > *:nth-child(6) { animation-delay: 390ms; }
+.mv-page .grid > *:nth-child(n + 7), .mv-stagger > *:nth-child(n + 7) { animation-delay: 450ms; }
+
+.mv-lift {
+  transition: translate 260ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 260ms ease, border-color 200ms ease;
+}
+.mv-lift:hover {
+  translate: 0 -4px;
+  box-shadow: 0 14px 30px rgb(20 20 20 / 14%);
+}
+
+.mv-nav-item {
+  animation: mv-nav-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms + 120ms);
+}
+.mv-nav-item svg {
+  transition: translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1), scale 220ms ease;
+}
+.mv-nav-item:hover svg {
+  translate: 3px 0;
+  scale: 1.12;
+}
+.mv-nav-item[data-active='true'] {
+  animation: mv-nav-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards, mv-glow 2.8s ease-in-out 800ms infinite;
+  animation-delay: calc(var(--i, 0) * 60ms + 120ms), 800ms;
+}
+
+.mv-logo {
+  transition: rotate 420ms cubic-bezier(0.34, 1.56, 0.64, 1), scale 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.mv-logo:hover {
+  rotate: -8deg;
+  scale: 1.1;
+}
+
+.mv-bell:hover svg {
+  animation: mv-wiggle 640ms ease-in-out;
+  transform-origin: 50% 10%;
+}
+
+.app-shell button:not(:disabled):active,
+.app-shell [role='button']:not([aria-disabled='true']):active {
+  scale: 0.96;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell, .app-shell * { animation: none !important; transition-duration: 0.01ms !important; }
+}
+
+.status-good,
+.status-warn,
+.status-bad {
+  border-width: 1px;
+  border-style: solid;
+}
+.status-good {
+  color: var(--status-good);
+  background-color: color-mix(in oklab, var(--status-good) 12%, transparent);
+  border-color: color-mix(in oklab, var(--status-good) 32%, transparent);
+}
+.status-warn {
+  color: var(--status-warn);
+  background-color: color-mix(in oklab, var(--status-warn) 12%, transparent);
+  border-color: color-mix(in oklab, var(--status-warn) 32%, transparent);
+}
+.status-bad {
+  color: var(--status-bad);
+  background-color: color-mix(in oklab, var(--status-bad) 12%, transparent);
+  border-color: color-mix(in oklab, var(--status-bad) 32%, transparent);
+}
+
+/* Funil: escopo claro com animações discretas */
+.fx {
+  --primary: var(--profile-accent, var(--petrol));
+  --primary-foreground: var(--offwhite);
+  --ring: var(--orange);
+  --accent: var(--orange-soft);
+  --accent-foreground: var(--ink);
+  --muted: #ece7df;
+  --muted-foreground: #5f5a52;
+  --border: #ddd6ca;
+  --track: #e6e0d5;
+  --status-good: #0e6b5f;
+  --status-warn: var(--orange-ink);
+  --status-bad: #b3261e;
+  min-height: 100vh;
+  color: var(--foreground);
+  background-color: var(--background);
+}
+
+.app-shell main .fx .rounded-xl,
+.app-shell main .fx .rounded-lg:not([data-slot='button']) {
+  background-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  border-color: var(--border) !important;
+}
+
+.app-shell main .fx button:not([aria-label]) {
+  color: inherit;
+}
+.app-shell main .fx button.bg-primary:not([aria-label]) {
+  color: var(--primary-foreground);
+}
+
+.fx .fx-panel {
+  background-color: var(--card);
+  box-shadow: 0 1px 0 rgb(20 20 20 / 4%) !important;
+}
+
+@keyframes fx-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes fx-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fx-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes fx-scan {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.fx-grow {
+  transform-origin: left center;
+  animation: fx-grow-x 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.fx-grow-c {
+  transform-origin: center;
+  animation: fx-grow-x 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.fx-rise {
+  animation: fx-rise 520ms ease-out both;
+  animation-delay: var(--d, 0ms);
+}
+.fx-live {
+  animation: fx-pulse 1.8s ease-in-out infinite;
+}
+.fx-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.fx-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 24%), transparent);
+  animation: fx-scan 3.2s ease-in-out infinite;
+}
+
+@keyframes fx-seg-in {
+  from { opacity: 0; transform: translateY(-12px) scaleX(0.55); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fx-ping {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.fx-seg {
+  transform-origin: center top;
+  animation: fx-seg-in 720ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.fx-ping {
+  animation: fx-ping 1.8s ease-out infinite;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm font-normal text-foreground outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-poppins), sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 500;
+  }
+}
+
+/* Janela do plano de ação: renderizada em portal, fora do escopo .fx */
+.fx-modal {
+  --primary: var(--petrol);
+  --primary-foreground: var(--offwhite);
+  --ring: var(--orange);
+  --muted: #ece7df;
+  --muted-foreground: #5f5a52;
+  --border: #ddd6ca;
+  --status-good: #0e6b5f;
+  --status-warn: var(--orange-ink);
+  --status-bad: #b3261e;
+}
