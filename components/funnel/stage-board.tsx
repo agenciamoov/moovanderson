@@ -132,13 +132,15 @@ export function StageBoard({ data }: { data: VirtusFunnelsResponse }) {
     )
   }
 
-  const funnel = data.funis.find((item) => String(item.id) === selectedId) ?? data.funis[0]
+  const isSales = (name: string) => name.trim().toLowerCase() === 'vendas'
+  const orderedFunnels = [...data.funis].sort((a, b) => Number(isSales(b.nome)) - Number(isSales(a.nome)))
+  const funnel = orderedFunnels.find((item) => String(item.id) === selectedId) ?? orderedFunnels[0]
 
   return (
     <div className="flex flex-col gap-4">
-      {data.funis.length > 1 && (
+      {orderedFunnels.length > 1 && (
         <div role="group" aria-label="Selecionar funil" className="flex flex-wrap gap-2">
-          {data.funis.map((item) => {
+          {orderedFunnels.map((item) => {
             const active = item.id === funnel.id
             return (
               <button
